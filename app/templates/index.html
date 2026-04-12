@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EPL Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>⚽ EPL Match Predictor</h1>
+
+    <form method="POST" class="form-box">
+        
+        <!-- Home Team -->
+        <select name="home_team" required>
+            <option disabled value="">Select Home Team</option>
+            {% for team in teams %}
+                <option value="{{ team }}"
+                {% if result and result.home == team %}selected{% endif %}>
+                    {{ team }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <span class="vs">VS</span>
+
+        <!-- Away Team -->
+        <select name="away_team" required>
+            <option disabled value="">Select Away Team</option>
+            {% for team in teams %}
+                <option value="{{ team }}"
+                {% if result and result.away == team %}selected{% endif %}>
+                    {{ team }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Predict Match</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h2>{{ result.home }} vs {{ result.away }}</h2>
+
+        <!-- Home Win -->
+        <div class="bar-container">
+            <p>🏠 Home Win ({{ result.home_win }}%)</p>
+            <div class="bar">
+                <div class="home-bar" style="width: {{ result.home_win }}%;"></div>
+            </div>
+        </div>
+
+        <!-- Draw -->
+        <div class="bar-container">
+            <p>🤝 Draw ({{ result.draw }}%)</p>
+            <div class="bar">
+                <div class="draw-bar" style="width: {{ result.draw }}%;"></div>
+            </div>
+        </div>
+
+        <!-- Away Win -->
+        <div class="bar-container">
+            <p>✈️ Away Win ({{ result.away_win }}%)</p>
+            <div class="bar">
+                <div class="away-bar" style="width: {{ result.away_win }}%;"></div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Prevent same team selection -->
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+    const home = document.querySelector('[name="home_team"]').value;
+    const away = document.querySelector('[name="away_team"]').value;
+
+    if (home === away) {
+        alert("Home and Away teams cannot be the same!");
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
