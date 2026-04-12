@@ -137,21 +137,7 @@ Arsenal vs Liverpool:
 - Live data integration (API)
 - Deploy online
 
----
-
-## 🤝 Contributing
-
-Feel free to fork this repo and improve the model or UI.
-
----
-
 ## 📬 Contact
 
 Laksh Gulati  
 GitHub: https://github.com/LakshGulati52
-
----
-
-## ⭐ If you like this project
-
-Give it a star ⭐ on GitHub!
